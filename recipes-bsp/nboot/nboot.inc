@@ -1,7 +1,7 @@
 # Copyright (C) 2024 F&S Elektronik Systeme GmbH
 # Released under the MIT license (see COPYING.MIT for the terms)
 
-DEPENDS:append = " python3 dtc-native bison-native lzop-native xxd-native"
+DEPENDS:append = " dtc-native bison-native lzop-native xxd-native"
 
 EXTRA_OEMAKE:append = " -C ${S}"
 NBOOT_MAKE_TARGET ??= "nboot"
