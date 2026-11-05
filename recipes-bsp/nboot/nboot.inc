@@ -85,7 +85,10 @@ do_install[noexec] = "1"
 
 addtask deploy after do_compile
 
-do_deploy[depends] += " u-boot-fus:do_deploy"
+# 0 deploys NBoot without waiting for U-Boot and without flash_<config>.fs
+NBOOT_FLASH_IMAGE ?= "1"
+
+do_deploy[depends] += "${@oe.utils.conditional('NBOOT_FLASH_IMAGE', '1', 'u-boot-fus:do_deploy', '', d)}"
 do_deploy() {
 	install -d ${DEPLOYDIR}/Firmware
 	install -d ${DEPLOYDIR}/Firmware/NXP-Firmware/
@@ -102,6 +105,8 @@ do_deploy() {
 
 	for config in ${UBOOT_CONFIG}; do
 		install -m 0644 ${B}/${config}/nboot-${UBOOT_CONFIG_BASENAME}-${PV}.fs ${DEPLOYDIR}/Firmware/nboot-${config}-${PV}.fs
-		cat ${DEPLOYDIR}/Firmware/nboot.fs ${DEPLOY_DIR_IMAGE}/Firmware/uboot-${config}.fs > ${DEPLOYDIR}/Firmware/flash_${config}.fs
+		if [ "${NBOOT_FLASH_IMAGE}" = "1" ]; then
+			cat ${DEPLOYDIR}/Firmware/nboot.fs ${DEPLOY_DIR_IMAGE}/Firmware/uboot-${config}.fs > ${DEPLOYDIR}/Firmware/flash_${config}.fs
+		fi
 	done
 }
