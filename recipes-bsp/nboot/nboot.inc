@@ -33,8 +33,8 @@ do_configure() {
 
 do_compile[depends] += " \
     ${@' '.join('%s:do_deploy' % r for r in '${FUS_EXTRA_FIRMWARE}'.split() )} \
-    imx-atf:do_deploy \
-	${@bb.utils.contains('MACHINE_FEATURES', 'optee', 'optee-os:do_deploy', '', d)} \
+    ${@oe.utils.conditional('NEED_ATF', 'true', 'imx-atf:do_deploy', '', d)} \
+    ${@oe.utils.conditional('NEED_OPTEE', 'true', 'optee-os:do_deploy', '', d)} \
     ${@bb.utils.contains('MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS', 'm33-image', 'm33-image:do_deploy', '', d)} \
 "
 
