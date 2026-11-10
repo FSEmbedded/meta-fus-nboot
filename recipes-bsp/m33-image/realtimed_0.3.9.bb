@@ -8,7 +8,7 @@ LICENSE = "CLOSED"
 M33_MACHINE:mx8ulp-nxp-bsp ?= "fsimx8ulp"
 
 SRC_URI = "${FUS_MIRROR}/${BPN}/${BPN}-${M33_MACHINE}_${PV}.bin"
-SRC_URI[sha256sum] = "3c4d01e4ddc469e4a3527cd2fd72aea6ffd761fe43e84dc009424e3e68bd0789"
+SRC_URI[sha256sum] = "47b7b7761b29ed99400eb9cc81afa4e4561e86a80f9650e875d42a267e7168f5"
 
 do_configure[noexec] = "1"
 
