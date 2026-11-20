@@ -32,7 +32,7 @@ PV:fsimx91 = "2026.10"
 SRCREV:fsimx91 = "658788554b7183783fac04d8bc49c2f3866dd256"
 
 PV:fsimx8ulp = "2026.11"
-SRCREV:fsimx8ulp = "63cbd9fbc48d6bd78ae50207777f83d5cf22498d"
+SRCREV:fsimx8ulp = "36752d5d681fd2280e7dbb0323e63bd8c5d5c31b"
 
 PV:fsimx8mp = "2026.07"
 SRCREV:fsimx8mp = "49bd2eeef5f1038eaa155ac0109b6a1d63d15f6c"
