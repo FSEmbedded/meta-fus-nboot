@@ -40,8 +40,8 @@ SRCREV:fsimx8mp = "49bd2eeef5f1038eaa155ac0109b6a1d63d15f6c"
 PV:fsimx8mm = "2026.10"
 SRCREV:fsimx8mm = "be558d0b5a98a3acf90f1f429c42d70d57a32cba"
 
-#SRCREV:fsimx8mn = ""
-#PV:fsimx8mn = ""
+PV:fsimx8mn = "2026.11"
+SRCREV:fsimx8mn = "450485fb0075d7cb7cb2eac8cb8a7fbe453e8d05"
 
 S = "${WORKDIR}/git"
 B = "${WORKDIR}/build"
