@@ -28,5 +28,3 @@ do_deploy:prepend () {
 	install -d ${DEPLOYDIR}/Firmware
 	install -d ${DEPLOYDIR}/Firmware/${PN}
 }
-
-do_deploy[depends] += "imx-boot-firmware-files:do_populate_cyclonedx"

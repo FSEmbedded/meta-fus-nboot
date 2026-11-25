@@ -88,7 +88,6 @@ addtask deploy after do_compile
 # 0 deploys NBoot without waiting for U-Boot and without flash_<config>.fs
 NBOOT_FLASH_IMAGE ?= "1"
 
-do_deploy[depends] += "nboot:do_populate_cyclonedx"
 do_deploy[depends] += "${@oe.utils.conditional('NBOOT_FLASH_IMAGE', '1', 'u-boot-fus:do_deploy', '', d)}"
 do_deploy() {
 	install -d ${DEPLOYDIR}/Firmware
