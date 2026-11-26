@@ -25,8 +25,8 @@ SRC_URI = "git://github.com/FSEmbedded/u-boot-fus;branch=${SRCBRANCH};protocol=h
 SRCBRANCH = "master"
 
 #NOTE: UPDATE PV with new releases
-PV:fsimx93 = "2026.09"
-SRCREV:fsimx93 = "49ecaa46ba6ebd356d28f5632f505c80a2c8dd3b"
+PV:fsimx93 = "2026.11"
+SRCREV:fsimx93 = "dee2e32866fd1c60f3ff80166557e0a67dbdb653"
 
 PV:fsimx91 = "2026.10"
 SRCREV:fsimx91 = "658788554b7183783fac04d8bc49c2f3866dd256"
